@@ -1,0 +1,291 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 0 0% 99%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 239 84% 67%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+
+    --accent: 239 84% 67%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 239 84% 67%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --section-padding: 5rem 1.5rem;
+    --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    --card-shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+    --gradient-primary: linear-gradient(135deg, hsl(239 84% 67%) 0%, hsl(224 76% 48%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(0 0% 99%) 0%, hsl(220 14% 96%) 100%);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer components {
+  .section-container {
+    @apply max-w-5xl mx-auto px-6;
+  }
+
+  .section-title {
+    @apply text-2xl md:text-3xl font-semibold text-foreground mb-8 relative inline-block;
+  }
+
+  .section-title::after {
+    content: '';
+    @apply absolute -bottom-2 left-0 w-12 h-1 rounded-full;
+    background: var(--gradient-primary);
+  }
+
+  /* Enhanced card with hover effects */
+  .card-base {
+    @apply bg-card rounded-xl p-6 transition-all duration-300;
+    box-shadow: var(--card-shadow);
+  }
+
+  .card-base:hover {
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-2px);
+  }
+
+  .card-hover {
+    @apply bg-card rounded-xl p-6 transition-all duration-300 ease-out;
+    box-shadow: var(--card-shadow);
+  }
+
+  .card-hover:hover {
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-4px) scale(1.01);
+  }
+
+  /* Skill cards with animation */
+  .skill-card {
+    @apply bg-card rounded-xl p-6 transition-all duration-500 ease-out;
+    box-shadow: var(--card-shadow);
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  .skill-card.animate-in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .skill-card:hover {
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-4px);
+  }
+
+  .skill-tag {
+    @apply px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 ease-out;
+    @apply bg-secondary text-secondary-foreground;
+  }
+
+  .skill-tag:hover {
+    @apply bg-primary text-primary-foreground;
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 4px 12px hsl(239 84% 67% / 0.3);
+  }
+
+  /* Primary button with enhanced hover */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all duration-300 ease-out;
+    background: var(--gradient-primary);
+    @apply text-primary-foreground;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 12px 24px -8px hsl(239 84% 67% / 0.5);
+  }
+
+  .btn-primary:active {
+    transform: translateY(-1px) scale(1);
+  }
+
+  /* Outline button with enhanced hover */
+  .btn-outline {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all duration-300 ease-out;
+    @apply border-2 border-primary text-primary bg-transparent;
+  }
+
+  .btn-outline:hover {
+    @apply bg-primary text-primary-foreground;
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 20px -8px hsl(239 84% 67% / 0.4);
+  }
+
+  .btn-outline:active {
+    transform: translateY(-1px) scale(1);
+  }
+
+  /* GitHub project button */
+  .btn-github {
+    @apply px-5 py-2.5 rounded-lg font-medium transition-all duration-300 ease-out;
+    @apply bg-foreground text-background;
+  }
+
+  .btn-github:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 20px -6px hsl(222 47% 11% / 0.4);
+  }
+
+  /* Social icon buttons */
+  .social-icon-btn {
+    @apply p-4 rounded-full bg-secondary text-muted-foreground transition-all duration-300 ease-out;
+  }
+
+  .social-icon-btn:hover {
+    @apply bg-primary text-primary-foreground;
+    transform: translateY(-4px) scale(1.1);
+    box-shadow: 0 8px 20px -6px hsl(239 84% 67% / 0.4);
+  }
+
+  /* Icon pulse effect */
+  .icon-pulse {
+    @apply transition-all duration-300;
+  }
+
+  .card-hover:hover .icon-pulse {
+    transform: scale(1.1);
+  }
+
+  .timeline-line {
+    @apply absolute left-4 top-8 bottom-0 w-0.5 bg-border;
+  }
+
+  .timeline-dot {
+    @apply absolute left-2 top-2 w-5 h-5 rounded-full border-2 border-primary bg-background z-10 transition-all duration-300;
+  }
+
+  .timeline-dot:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 0 4px hsl(239 84% 67% / 0.2);
+  }
+
+  /* Scroll reveal animation */
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: scrollReveal 0.6s ease-out forwards;
+  }
+
+  @keyframes scrollReveal {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Fade in animation */
+  .fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+    opacity: 0;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Slide up animation */
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .slide-up {
+    animation: slideUp 0.7s ease-out forwards;
+  }
+
+  .stagger-1 { animation-delay: 0.1s; }
+  .stagger-2 { animation-delay: 0.2s; }
+  .stagger-3 { animation-delay: 0.3s; }
+  .stagger-4 { animation-delay: 0.4s; }
+  .stagger-5 { animation-delay: 0.5s; }
+  .stagger-6 { animation-delay: 0.6s; }
+
+  /* Project card with glow effect on hover */
+  .project-card {
+    @apply bg-card rounded-xl p-6 transition-all duration-500 ease-out relative overflow-hidden;
+    box-shadow: var(--card-shadow);
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  .project-card.animate-in {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+
+  .project-card::before {
+    content: '';
+    @apply absolute inset-0 opacity-0 transition-opacity duration-300 pointer-events-none;
+    background: linear-gradient(135deg, hsl(239 84% 67% / 0.05) 0%, transparent 50%);
+  }
+
+  .project-card:hover {
+    box-shadow: var(--card-shadow-hover), 0 0 40px -10px hsl(239 84% 67% / 0.2);
+    transform: translateY(-6px) rotateX(2deg);
+  }
+
+  .project-card:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Responsive section padding */
+@layer utilities {
+  .section-padding {
+    @apply py-16 md:py-20;
+  }
+}
